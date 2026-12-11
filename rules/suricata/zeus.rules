@@ -1,0 +1,14 @@
+# Zeus Trojan Analysis - custom Suricata rule
+#
+# Purpose: alert on any IP traffic to 85.114.128.127, the address that appeared in the
+# malformed DNS exchange captured in Wireshark during the December 2024 lab run and that
+# the original analyst treated as the C2 address.
+#
+# SID: 10000123   Revision: 1   Class: destination-address alert (any protocol, any port)
+#
+# Provenance: this line is transcribed from page 4 of the 2024 project report
+# (Proactive Project.pdf). It was never exported from the sensor as a file, so this is a
+# transcription, not the original artefact. The rule matches one address rather than the
+# Zeus family, and it will fire on any traffic to that address, including unrelated noise.
+
+alert ip any any -> 85.114.128.127 any (msg:"Observed Traffic to Investigated IP: 85.114.128.127"; sid:10000123; rev:1;)
